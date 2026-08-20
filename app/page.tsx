@@ -175,7 +175,7 @@ export default function Home() {
 
         <section className="author-section" id="author">
           <div className="section-shell author-grid">
-            <div className="author-photo-wrap"><img src="/author.png" alt="Владимир Корниенко — автор курса" width="520" height="520" /><span className="experience">15+ лет<br /><small>в IT и digital</small></span></div>
+            <div className="author-photo-wrap"><img src="/author.jpg" alt="Владимир Корниенко — автор курса" width="520" height="520" /><span className="experience">15+ лет<br /><small>в IT и digital</small></span></div>
             <div className="author-copy"><p className="kicker">Автор курса</p><h2>Владимир Корниенко</h2><p className="author-role">IT-менеджер и специалист по рабочим системам</p><p>С 2010 года работает в IT, с 2015-го — в управленческих ролях: ведёт проекты, команды, клиентские коммуникации и оптимизацию процессов.</p><p>В обучении делает упор на короткие объяснения и конкретные действия, которые можно применить сразу — без сложных методик и специальных приложений.</p><blockquote>«Почта должна помогать работе, а не съедать весь день»</blockquote></div>
           </div>
         </section>
