@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 
-const COURSE_URL = "https://stepik.org/course/239349/promo";
+const COURSE_URL = "https://stepik.org/a/239349/pay?promo=4d37e51baa88139a";
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
