@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { CourseLink } from "./course-link";
 
 const COURSE_URL = "https://stepik.org/a/239349/pay?promo=4d37e51baa88139a";
 
@@ -97,7 +98,7 @@ export default function Home() {
           <a href="#program">Программа</a>
           <a href="#author">Автор</a>
         </nav>
-        <a className="header-cta" href={COURSE_URL} target="_blank" rel="noopener noreferrer">Открыть курс <span>↗</span></a>
+        <CourseLink className="header-cta" position="header">Открыть курс <span>↗</span></CourseLink>
       </header>
 
       <main id="top">
@@ -107,7 +108,7 @@ export default function Home() {
             <h1>Почта, которая больше <em>не управляет</em> вашим днём</h1>
             <p className="hero-lead">Разберите входящие, вынесите задачи из почты и настройте спокойный режим проверки с методом <strong>File · Act · Defer</strong>.</p>
             <div className="hero-actions">
-              <a className="button button-primary" href={COURSE_URL} target="_blank" rel="noopener noreferrer">Начать на Stepik <span>↗</span></a>
+              <CourseLink className="button button-primary" position="hero">Начать на Stepik <span>↗</span></CourseLink>
               <a className="button button-secondary" href="#method">Как работает FAD <span>↓</span></a>
             </div>
             <div className="trust-row" aria-label="Параметры курса">
@@ -156,7 +157,7 @@ export default function Home() {
 
         <section className="outcomes-section">
           <div className="section-shell outcomes-grid">
-            <div className="outcomes-copy"><p className="kicker light">Результат курса</p><h2>Не просто пустая папка. Понятная рабочая система.</h2><p>Inbox Zero — не соревнование за идеальный ноль. Это привычка принимать решение по каждому письму и возвращать себе внимание.</p><a className="text-link" href={COURSE_URL} target="_blank" rel="noopener noreferrer">Посмотреть курс на Stepik <span>↗</span></a></div>
+            <div className="outcomes-copy"><p className="kicker light">Результат курса</p><h2>Не просто пустая папка. Понятная рабочая система.</h2><p>Inbox Zero — не соревнование за идеальный ноль. Это привычка принимать решение по каждому письму и возвращать себе внимание.</p><CourseLink className="text-link" position="outcomes">Посмотреть курс на Stepik <span>↗</span></CourseLink></div>
             <div className="outcomes-list">{outcomes.map((item, index) => <div key={item}><span>{index + 1}</span><p>{item}</p></div>)}</div>
           </div>
         </section>
@@ -187,11 +188,11 @@ export default function Home() {
 
         <section className="final-cta">
           <div className="cta-orbit orbit-one" /><div className="cta-orbit orbit-two" />
-          <div className="section-shell cta-content"><span className="cta-icon">✉</span><p className="kicker light">18 коротких уроков · 12 тестов · практика</p><h2>Верните себе внимание.<br />Начните с почты.</h2><p>Первые уроки доступны бесплатно на Stepik.</p><a className="button button-light" href={COURSE_URL} target="_blank" rel="noopener noreferrer">Перейти к курсу <span>↗</span></a><small>Курс в удобном темпе · Доступ сразу после оплаты</small></div>
+          <div className="section-shell cta-content"><span className="cta-icon">✉</span><p className="kicker light">18 коротких уроков · 12 тестов · практика</p><h2>Верните себе внимание.<br />Начните с почты.</h2><p>Первые уроки доступны бесплатно на Stepik.</p><CourseLink className="button button-light" position="final">Перейти к курсу <span>↗</span></CourseLink><small>Курс в удобном темпе · Доступ сразу после оплаты</small></div>
         </section>
       </main>
 
-      <footer><div className="footer-inner"><a className="brand" href="#top"><span className="brand-mark">FAD</span><span>Inbox Zero</span></a><p>Практический курс по управлению электронной почтой</p><a href={COURSE_URL} target="_blank" rel="noopener noreferrer">Курс на Stepik ↗</a></div></footer>
+      <footer><div className="footer-inner"><a className="brand" href="#top"><span className="brand-mark">FAD</span><span>Inbox Zero</span></a><p>Практический курс по управлению электронной почтой</p><CourseLink position="footer">Курс на Stepik ↗</CourseLink></div></footer>
     </>
   );
 }
