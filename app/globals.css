@@ -9,3 +9,4 @@
 @media(max-width:600px){.author-copy h2{font-size:40px;line-height:1.08;margin-bottom:14px}.author-role{margin:0 0 24px;line-height:1.45}}
 .author-photo-wrap img{width:100%;aspect-ratio:1;object-fit:cover;object-position:center 43%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+.hero-actions{margin-bottom:14px}.hero-offer{font-size:14px;color:#596663;margin:0 0 32px}.hero-offer b{color:var(--ink)}

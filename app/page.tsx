@@ -58,7 +58,7 @@ export default function Home() {
     timeRequired: "PT5H",
     numberOfCredits: 18,
     url: SITE_URL,
-    offers: { "@type": "Offer", price: "299", priceCurrency: "RUB", url: COURSE_URL, availability: "https://schema.org/InStock" },
+    offers: { "@type": "Offer", price: "399", priceCurrency: "RUB", url: COURSE_URL, availability: "https://schema.org/InStock" },
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -95,9 +95,10 @@ export default function Home() {
             <h1><em>Inbox Zero:</em> разберите рабочую почту за 5 часов</h1>
             <p className="hero-lead">Разберите входящие, вынесите задачи из почты и настройте спокойный режим проверки с методом <strong>File · Act · Defer</strong>.</p>
             <div className="hero-actions">
-              <CourseLink className="button button-primary" position="hero">Начать на Stepik <span>↗</span></CourseLink>
+              <CourseLink className="button button-primary" position="hero">Посмотреть бесплатные уроки <span>↗</span></CourseLink>
               <a className="button button-secondary" href="#method">Как работает FAD <span>↓</span></a>
             </div>
+            <p className="hero-offer"><b>399 ₽</b> · скидка 10% по этой ссылке · первые уроки бесплатно</p>
             <div className="trust-row" aria-label="Параметры курса">
               <span><b>5 часов</b><small>вместе с практикой</small></span>
               <span><b>18 уроков</b><small>по 10–20 минут</small></span>
