@@ -45,10 +45,37 @@ export function CourseLink({ children, className, position }: CourseLinkProps) {
     setHref(getTrackedCourseUrl());
   }, []);
 
-  function trackStepikClick() {
-    window.ym?.(METRIKA_COUNTER_ID, "reachGoal", "stepik_click", {
-      cta_position: position,
-    });
+  function trackStepikClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (!window.ym) return;
+
+    event.preventDefault();
+
+    // Open the tab while this click is still a user gesture. We then wait for
+    // Metrika's callback (or a short fallback) before sending it to Stepik.
+    // This prevents the goal request from being lost during navigation.
+    const stepikTab = window.open("", "_blank");
+    let redirected = false;
+
+    const continueToCourse = () => {
+      if (redirected) return;
+      redirected = true;
+
+      if (stepikTab) {
+        stepikTab.location.href = href;
+      } else {
+        window.location.href = href;
+      }
+    };
+
+    window.ym(
+      METRIKA_COUNTER_ID,
+      "reachGoal",
+      "stepik_click",
+      { cta_position: position },
+      continueToCourse,
+    );
+
+    window.setTimeout(continueToCourse, 800);
   }
 
   return (
