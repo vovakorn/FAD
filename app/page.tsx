@@ -1,43 +1,30 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { CourseLink } from "./course-link";
 
 const COURSE_URL = "https://stepik.org/a/239349/pay?promo=4d37e51baa88139a";
+const SITE_URL = "https://zero-inbox.ru";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const requestHeaders = await headers();
-  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
-  const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
-  const image = host ? `${protocol}://${host}/og.png` : undefined;
-
-  return {
-    title: "Inbox Zero и метод FAD — порядок в почте за 5 часов",
-    description:
-      "Практический курс по Inbox Zero и методу FAD: разберите входящие, перестаньте хранить задачи в почте и настройте спокойный режим проверки за 5 часов.",
-    keywords: [
-      "Inbox Zero",
-      "метод FAD",
-      "как разобрать почту",
-      "управление электронной почтой",
-      "порядок во входящих",
-      "продуктивность",
-    ],
-    alternates: { canonical: "/" },
-    openGraph: {
-      title: "Inbox Zero: порядок в почте за 5 часов",
-      description: "File. Act. Defer. Один понятный метод для каждого входящего письма.",
-      type: "website",
-      locale: "ru_RU",
-      images: image ? [{ url: image, width: 1200, height: 630, alt: "Курс Inbox Zero по методу FAD" }] : [],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Inbox Zero: порядок в почте за 5 часов",
-      description: "Практический курс по методу File, Act, Defer.",
-      images: image ? [image] : [],
-    },
-  };
-}
+export const metadata: Metadata = {
+  title: "Курс Inbox Zero: разберите почту за 5 часов — метод FAD",
+  description:
+    "Практический курс Inbox Zero: разберите входящие, вынесите задачи из почты и настройте спокойный режим работы за 5 часов.",
+  alternates: { canonical: SITE_URL },
+  openGraph: {
+    title: "Курс Inbox Zero: порядок в почте за 5 часов",
+    description: "File. Act. Defer. Один понятный метод для каждого входящего письма.",
+    url: SITE_URL,
+    siteName: "FAD Inbox Zero",
+    type: "website",
+    locale: "ru_RU",
+    images: [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630, alt: "Курс Inbox Zero по методу FAD" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Курс Inbox Zero: порядок в почте за 5 часов",
+    description: "Практический курс по методу File, Act, Defer.",
+    images: [`${SITE_URL}/og.png`],
+  },
+};
 
 const outcomes = [
   "Разберёте входящие без страха потерять важное письмо",
@@ -70,7 +57,7 @@ export default function Home() {
     inLanguage: "ru",
     timeRequired: "PT5H",
     numberOfCredits: 18,
-    url: COURSE_URL,
+    url: SITE_URL,
     offers: { "@type": "Offer", price: "299", priceCurrency: "RUB", url: COURSE_URL, availability: "https://schema.org/InStock" },
   };
   const faqSchema = {
@@ -105,7 +92,7 @@ export default function Home() {
         <section className="hero section-shell">
           <div className="hero-copy">
             <div className="eyebrow"><span className="pulse" /> Практический курс на Stepik</div>
-            <h1>Почта, которая больше <em>не управляет</em> вашим днём</h1>
+            <h1><em>Inbox Zero:</em> разберите рабочую почту за 5 часов</h1>
             <p className="hero-lead">Разберите входящие, вынесите задачи из почты и настройте спокойный режим проверки с методом <strong>File · Act · Defer</strong>.</p>
             <div className="hero-actions">
               <CourseLink className="button button-primary" position="hero">Начать на Stepik <span>↗</span></CourseLink>

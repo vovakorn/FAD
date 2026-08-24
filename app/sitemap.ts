@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "/", changeFrequency: "monthly", priority: 1 }];
+  return [{ url: "https://zero-inbox.ru/", changeFrequency: "monthly", priority: 1 }];
 }
