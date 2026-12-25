@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CourseLink } from "./course-link";
-
-const COURSE_URL = "https://stepik.org/a/239349/pay?promo=4d37e51baa88139a";
+import { COURSE_URLS } from "./course-url";
 const SITE_URL = "https://zero-inbox.ru";
 
 export const metadata: Metadata = {
@@ -58,7 +57,7 @@ export default function Home() {
     timeRequired: "PT5H",
     numberOfCredits: 18,
     url: SITE_URL,
-    offers: { "@type": "Offer", price: "399", priceCurrency: "RUB", url: COURSE_URL, availability: "https://schema.org/InStock" },
+    offers: { "@type": "Offer", price: "399", priceCurrency: "RUB", url: COURSE_URLS.purchase, availability: "https://schema.org/InStock" },
   };
   const faqSchema = {
     "@context": "https://schema.org",
@@ -85,7 +84,7 @@ export default function Home() {
           <a href="#program">Программа</a>
           <a href="#author">Автор</a>
         </nav>
-        <CourseLink className="header-cta" position="header">Открыть курс <span>↗</span></CourseLink>
+        <CourseLink className="header-cta" position="header" ctaType="purchase">Купить курс <span>↗</span></CourseLink>
       </header>
 
       <main id="top">
@@ -95,10 +94,10 @@ export default function Home() {
             <h1><em>Inbox Zero:</em> разберите рабочую почту за 5 часов</h1>
             <p className="hero-lead">Разберите входящие, вынесите задачи из почты и настройте спокойный режим проверки с методом <strong>File · Act · Defer</strong>.</p>
             <div className="hero-actions">
-              <CourseLink className="button button-primary" position="hero">Посмотреть бесплатные уроки <span>↗</span></CourseLink>
+              <CourseLink className="button button-primary" position="hero" ctaType="demo">Посмотреть бесплатные уроки <span>↗</span></CourseLink>
               <a className="button button-secondary" href="#method">Как работает FAD <span>↓</span></a>
             </div>
-            <p className="hero-offer"><b>399 ₽</b> · скидка 10% по этой ссылке · первые уроки бесплатно</p>
+            <p className="hero-offer"><b>399 ₽</b> · первые два урока бесплатно</p>
             <div className="trust-row" aria-label="Параметры курса">
               <span><b>5 часов</b><small>вместе с практикой</small></span>
               <span><b>18 уроков</b><small>по 10–20 минут</small></span>
@@ -145,7 +144,7 @@ export default function Home() {
 
         <section className="outcomes-section">
           <div className="section-shell outcomes-grid">
-            <div className="outcomes-copy"><p className="kicker light">Результат курса</p><h2>Не просто пустая папка. Понятная рабочая система.</h2><p>Inbox Zero — не соревнование за идеальный ноль. Это привычка принимать решение по каждому письму и возвращать себе внимание.</p><CourseLink className="text-link" position="outcomes">Посмотреть курс на Stepik <span>↗</span></CourseLink></div>
+            <div className="outcomes-copy"><p className="kicker light">Результат курса</p><h2>Не просто пустая папка. Понятная рабочая система.</h2><p>Inbox Zero — не соревнование за идеальный ноль. Это привычка принимать решение по каждому письму и возвращать себе внимание.</p><CourseLink className="text-link" position="outcomes" ctaType="demo">Посмотреть бесплатные уроки на Stepik <span>↗</span></CourseLink></div>
             <div className="outcomes-list">{outcomes.map((item, index) => <div key={item}><span>{index + 1}</span><p>{item}</p></div>)}</div>
           </div>
         </section>
@@ -155,11 +154,11 @@ export default function Home() {
             <p className="kicker">Программа</p><h2>От безопасной очистки до устойчивой привычки</h2>
           </div>
           <div className="program-list">
-            <article><span className="program-index">01</span><div><p className="program-label">Основа</p><h3>Безопасно наводим порядок</h3><p>Архив, синхронизация, первая очистка и настройки, которые сохранят важные письма.</p></div><span className="lessons">6 уроков</span></article>
-            <article><span className="program-index">02</span><div><p className="program-label">Система</p><h3>Осваиваем File · Act · Defer</h3><p>Разбираем типовые письма и переносим задачи, встречи и ожидания в подходящие инструменты.</p></div><span className="lessons">6 уроков</span></article>
-            <article><span className="program-index">03</span><div><p className="program-label">Привычка</p><h3>Не даём хаосу вернуться</h3><p>Окна проверки, уведомления, правила коммуникации и быстрый способ восстановить порядок.</p></div><span className="lessons">6 уроков</span></article>
+            <article><span className="program-index">01</span><div><p className="program-label">Основа</p><h3>Подготовка и первая очистка почты для Inbox Zero</h3><p>Архив, синхронизация, безопасная очистка входящих и правила FAD.</p></div><span className="lessons">7 уроков</span></article>
+            <article><span className="program-index">02</span><div><p className="program-label">Система</p><h3>Границы и коммуникация</h3><p>Управление ожиданиями, рабочими договорённостями и границами коммуникации.</p></div><span className="lessons">5 уроков</span></article>
+            <article><span className="program-index">03</span><div><p className="program-label">Привычка</p><h3>Автоматизация и закрепление</h3><p>Настройки, рабочие привычки и практика устойчивого процесса Inbox Zero.</p></div><span className="lessons">6 уроков</span></article>
           </div>
-          <div className="program-note"><span>✦</span><p><b>Первые уроки доступны бесплатно.</b> Можно оценить формат, сделать первую очистку и понять, подходит ли вам метод FAD.</p></div>
+          <div className="program-note"><span>✦</span><p><b>Первые два урока доступны бесплатно.</b> Можно оценить формат, сделать первую очистку и понять, подходит ли вам метод FAD.</p></div>
         </section>
 
         <section className="author-section" id="author">
@@ -176,11 +175,11 @@ export default function Home() {
 
         <section className="final-cta">
           <div className="cta-orbit orbit-one" /><div className="cta-orbit orbit-two" />
-          <div className="section-shell cta-content"><span className="cta-icon">✉</span><p className="kicker light">18 коротких уроков · 12 тестов · практика</p><h2>Верните себе внимание.<br />Начните с почты.</h2><p>Первые уроки доступны бесплатно на Stepik.</p><CourseLink className="button button-light" position="final">Перейти к курсу <span>↗</span></CourseLink><small>Курс в удобном темпе · Доступ сразу после оплаты</small></div>
+          <div className="section-shell cta-content"><span className="cta-icon">✉</span><p className="kicker light">18 коротких уроков · 12 тестов · практика</p><h2>Верните себе внимание.<br />Начните с почты.</h2><p>Первые два урока доступны бесплатно на Stepik.</p><CourseLink className="button button-light" position="final" ctaType="purchase">Купить курс за 399 ₽ <span>↗</span></CourseLink><small>Курс в удобном темпе · Доступ сразу после оплаты</small></div>
         </section>
       </main>
 
-      <footer><div className="footer-inner"><a className="brand" href="#top"><span className="brand-mark">FAD</span><span>Inbox Zero</span></a><p>Практический курс по управлению электронной почтой</p><CourseLink position="footer">Курс на Stepik ↗</CourseLink></div></footer>
+      <footer><div className="footer-inner"><a className="brand" href="#top"><span className="brand-mark">FAD</span><span>Inbox Zero</span></a><p>Практический курс по управлению электронной почтой</p><CourseLink position="footer" ctaType="purchase">Купить курс на Stepik ↗</CourseLink></div></footer>
     </>
   );
 }
