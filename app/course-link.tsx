@@ -1,18 +1,9 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type MouseEvent } from "react";
+import { COURSE_URLS, getTrackedCourseUrl, type CtaType } from "./course-url";
 
-const COURSE_URL = "https://stepik.org/a/239349/pay?promo=4d37e51baa88139a";
 const METRIKA_COUNTER_ID = 111780110;
-const TRACKING_PARAMS = [
-  "utm_source",
-  "utm_medium",
-  "utm_campaign",
-  "utm_content",
-  "utm_term",
-  "yclid",
-  "openstat",
-] as const;
 
 declare global {
   interface Window {
@@ -24,68 +15,51 @@ type CourseLinkProps = {
   children: ReactNode;
   className?: string;
   position: "header" | "hero" | "outcomes" | "final" | "footer";
+  ctaType: CtaType;
 };
 
-function getTrackedCourseUrl() {
-  const destination = new URL(COURSE_URL);
-  const source = new URLSearchParams(window.location.search);
-
-  for (const parameter of TRACKING_PARAMS) {
-    const value = source.get(parameter);
-    if (value) destination.searchParams.set(parameter, value);
-  }
-
-  return destination.toString();
-}
-
-export function CourseLink({ children, className, position }: CourseLinkProps) {
-  const [href, setHref] = useState(COURSE_URL);
+export function CourseLink({ children, className, position, ctaType }: CourseLinkProps) {
+  const linkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    setHref(getTrackedCourseUrl());
-  }, []);
+    if (linkRef.current) linkRef.current.href = getTrackedCourseUrl(ctaType, window.location.search);
+  }, [ctaType]);
 
-  function trackStepikClick(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (!window.ym) return;
+  function trackStepikClick(event: MouseEvent<HTMLAnchorElement>) {
+    const destination = getTrackedCourseUrl(ctaType, window.location.search);
+    event.currentTarget.href = destination;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey || !window.ym) return;
 
     event.preventDefault();
 
-    // Open the tab while this click is still a user gesture. We then wait for
-    // Metrika's callback (or a short fallback) before sending it to Stepik.
-    // This prevents the goal request from being lost during navigation.
+    // Open while still in the user gesture, then wait at most 800 ms for Metrika.
+    // Avoid retaining a reference from the external page back to this site.
     const stepikTab = window.open("", "_blank");
+    if (stepikTab) stepikTab.opener = null;
     let redirected = false;
 
     const continueToCourse = () => {
       if (redirected) return;
       redirected = true;
-
-      if (stepikTab) {
-        stepikTab.location.href = href;
-      } else {
-        window.location.href = href;
-      }
+      if (stepikTab) stepikTab.location.href = destination;
+      else window.location.href = destination;
     };
 
-    window.ym(
-      METRIKA_COUNTER_ID,
-      "reachGoal",
-      "stepik_click",
-      { cta_position: position },
-      continueToCourse,
-    );
-
     window.setTimeout(continueToCourse, 800);
+    try {
+      // Both interactions are outbound clicks, not paid purchases.
+      window.ym(METRIKA_COUNTER_ID, "reachGoal", "stepik_click",
+        { cta_position: position, cta_type: ctaType }, continueToCourse);
+    } catch {
+      continueToCourse();
+    }
   }
 
   return (
-    <a
-      className={className}
-      href={href}
-      onClick={trackStepikClick}
-      target="_blank"
-      rel="noopener noreferrer"
-    >
+    <a ref={linkRef} className={className} href={COURSE_URLS[ctaType]} onClick={trackStepikClick}
+      target="_blank" rel="noopener noreferrer" data-cta-type={ctaType}
+      data-cta-position={position}>
       {children}
     </a>
   );
