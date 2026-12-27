@@ -4,9 +4,9 @@ import { COURSE_URLS } from "./course-url";
 const SITE_URL = "https://zero-inbox.ru";
 
 export const metadata: Metadata = {
-  title: "Курс Inbox Zero: разберите почту за 5 часов — метод FAD",
+  title: "Курс Inbox Zero: порядок в почте за 5 часов практики",
   description:
-    "Практический курс Inbox Zero: разберите входящие, вынесите задачи из почты и настройте спокойный режим работы за 5 часов.",
+    "Практический курс Inbox Zero: разберите входящие, вынесите задачи из почты и настройте режим проверки. Около 5 часов практики за 7–14 дней.",
   alternates: { canonical: SITE_URL },
   openGraph: {
     title: "Курс Inbox Zero: порядок в почте за 5 часов",
@@ -42,7 +42,7 @@ const audiences = [
 const faq = [
   ["Подойдёт ли курс для моей почты?", "Да. Принципы работают в Gmail, Outlook, Яндекс Почте, Mail.ru и корпоративных почтовых сервисах."],
   ["Нужно ли сначала вручную разобрать весь архив?", "Нет. Вы начнёте с безопасного архива и остановите дальнейшее накопление писем, а затем постепенно наведёте порядок."],
-  ["Сколько времени займёт обучение?", "Около 5 часов вместе с практикой. Курс состоит из коротких уроков по 10–20 минут, поэтому его удобно проходить в своём темпе."],
+  ["Сколько времени займёт обучение?", "Около 5 часов активной настройки и практики в течение 7–14 дней. Уроки короткие, по 10–20 минут; можно заниматься в своём темпе."],
   ["Есть ли практика?", "Да. В каждом блоке есть конкретные действия с вашей реальной почтой, а ключевые темы закрепляются ситуационными вопросами и тестами."],
 ];
 
@@ -91,17 +91,17 @@ export default function Home() {
         <section className="hero section-shell">
           <div className="hero-copy">
             <div className="eyebrow"><span className="pulse" /> Практический курс на Stepik</div>
-            <h1><em>Inbox Zero:</em> разберите рабочую почту за 5 часов</h1>
-            <p className="hero-lead">Разберите входящие, вынесите задачи из почты и настройте спокойный режим проверки с методом <strong>File · Act · Defer</strong>.</p>
+            <h1><em>Inbox Zero:</em> порядок в рабочей почте</h1>
+            <p className="hero-lead">За 5 часов практики разберите входящие, вынесите задачи из почты и настройте режим проверки по методу <strong>File · Act · Defer</strong>.</p>
             <div className="hero-actions">
-              <CourseLink className="button button-primary" position="hero" ctaType="demo">Посмотреть бесплатные уроки <span>↗</span></CourseLink>
+              <CourseLink className="button button-primary" position="hero" ctaType="demo">Начать бесплатно <span aria-hidden="true">↗</span></CourseLink>
               <a className="button button-secondary" href="#method">Как работает FAD <span>↓</span></a>
             </div>
-            <p className="hero-offer"><b>399 ₽</b> · первые два урока бесплатно</p>
+            <p className="hero-offer"><b>399 ₽</b> за весь курс · первые два урока бесплатно</p>
             <div className="trust-row" aria-label="Параметры курса">
-              <span><b>5 часов</b><small>вместе с практикой</small></span>
-              <span><b>18 уроков</b><small>по 10–20 минут</small></span>
-              <span><b>12 тестов</b><small>на реальных ситуациях</small></span>
+              <span><b>5 часов</b><small>в течение 7–14 дней</small></span>
+              <span><b>18 уроков</b><small>текстовых, по 10–20 мин</small></span>
+              <span><b>12 тестов</b><small>на рабочих ситуациях</small></span>
             </div>
           </div>
 
@@ -158,24 +158,28 @@ export default function Home() {
             <article><span className="program-index">02</span><div><p className="program-label">Система</p><h3>Границы и коммуникация</h3><p>Управление ожиданиями, рабочими договорённостями и границами коммуникации.</p></div><span className="lessons">5 уроков</span></article>
             <article><span className="program-index">03</span><div><p className="program-label">Привычка</p><h3>Автоматизация и закрепление</h3><p>Настройки, рабочие привычки и практика устойчивого процесса Inbox Zero.</p></div><span className="lessons">6 уроков</span></article>
           </div>
-          <div className="program-note"><span>✦</span><p><b>Первые два урока доступны бесплатно.</b> Можно оценить формат, сделать первую очистку и понять, подходит ли вам метод FAD.</p></div>
+          <div className="program-note"><span aria-hidden="true">✦</span><p><b>Первые два урока доступны бесплатно.</b> Уроки текстовые, с практикой на своей почте. После прохождения курса — сертификат Stepik.</p></div>
+          <aside className="lesson-preview" aria-labelledby="lesson-preview-title">
+            <div><p className="kicker">Фрагмент первого урока</p><h3 id="lesson-preview-title">Архив и синхронизация</h3><p>Архив убирает письмо из папки «Входящие», но не удаляет его. Письмо можно найти через поиск или в архиве.</p><p><b>Практика:</b> архивируйте неважное письмо и найдите его через поиск. Проверьте, что оно исчезло из входящих на другом устройстве.</p></div>
+            <CourseLink className="button button-secondary" position="program" ctaType="demo">Открыть урок <span aria-hidden="true">↗</span></CourseLink>
+          </aside>
         </section>
 
         <section className="author-section" id="author">
           <div className="section-shell author-grid">
             <div className="author-photo-wrap"><img src="/author.jpg" alt="Владимир Корниенко — автор курса" width="520" height="520" /><span className="experience">15+ лет<br /><small>в IT и digital</small></span></div>
-            <div className="author-copy"><p className="kicker">Автор курса</p><h2>Владимир Корниенко</h2><p className="author-role">IT-менеджер и специалист по рабочим системам</p><p>С 2010 года работает в IT, с 2015-го — в управленческих ролях: ведёт проекты, команды, клиентские коммуникации и оптимизацию процессов.</p><p>В обучении делает упор на короткие объяснения и конкретные действия, которые можно применить сразу — без сложных методик и специальных приложений.</p><blockquote>«Почта должна помогать работе, а не съедать весь день»</blockquote></div>
+            <div className="author-copy"><p className="kicker">Автор курса</p><h2>Владимир Корниенко</h2><p className="author-role">IT-менеджер и специалист по рабочим системам</p><p>С 2010 года работает в IT, с 2015-го — в управленческих ролях: ведёт проекты, команды, клиентские коммуникации и оптимизацию процессов.</p><p>В обучении делает упор на короткие объяснения и практику. Вопросы о применении метода можно задать в комментариях к урокам.</p><a className="author-link" href="https://stepik.org/users/31051080" target="_blank" rel="noopener noreferrer">Профиль автора на Stepik <span aria-hidden="true">↗</span></a><blockquote>«Почта должна помогать работе, а не съедать весь день»</blockquote></div>
           </div>
         </section>
 
         <section className="faq-section section-shell">
           <div className="section-heading left"><p className="kicker">Коротко о важном</p><h2>Вопросы о курсе</h2></div>
-          <div className="faq-list">{faq.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}</div>
+          <div className="faq-list">{faq.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
         </section>
 
         <section className="final-cta">
           <div className="cta-orbit orbit-one" /><div className="cta-orbit orbit-two" />
-          <div className="section-shell cta-content"><span className="cta-icon">✉</span><p className="kicker light">18 коротких уроков · 12 тестов · практика</p><h2>Верните себе внимание.<br />Начните с почты.</h2><p>Первые два урока доступны бесплатно на Stepik.</p><CourseLink className="button button-light" position="final" ctaType="purchase">Купить курс за 399 ₽ <span>↗</span></CourseLink><small>Курс в удобном темпе · Доступ сразу после оплаты</small></div>
+          <div className="section-shell cta-content"><span className="cta-icon">✉</span><p className="kicker light">18 коротких уроков · 12 тестов · практика</p><h2>Верните себе внимание.<br />Начните с почты.</h2><p>Первые два урока доступны бесплатно на Stepik.</p><div className="final-actions"><CourseLink className="button button-light" position="final" ctaType="purchase">Купить курс за 399 ₽ <span aria-hidden="true">↗</span></CourseLink><CourseLink className="button button-outline-light" position="final" ctaType="demo">Начать бесплатно <span aria-hidden="true">↗</span></CourseLink></div><small>Курс в удобном темпе · Доступ сразу после оплаты</small></div>
         </section>
       </main>
 
