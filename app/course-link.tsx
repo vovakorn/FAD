@@ -14,7 +14,7 @@ declare global {
 type CourseLinkProps = {
   children: ReactNode;
   className?: string;
-  position: "header" | "hero" | "outcomes" | "program" | "final" | "footer";
+  position: "header" | "hero" | "outcomes" | "program" | "final" | "footer" | "article";
   ctaType: CtaType;
 };
 

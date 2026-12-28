@@ -30,3 +30,18 @@ test("mobile layout and FAQ icons have explicit compact styles", () => {
   assert.match(css, /\.faq-list summary span\{flex:0 0 24px/);
   assert.match(css, /\.program-label\{font-size:13px;color:#a6481b/);
 });
+
+test("homepage canonical, editorial sources and structured data are accurate", () => {
+  assert.match(html, /<title>Inbox Zero: как навести порядок в рабочей почте<\/title>/);
+  assert.match(html, /<h1><em>Inbox Zero:<\/em> как навести порядок в рабочей почте<\/h1>/);
+  assert.match(html, /rel="canonical" href="https:\/\/zero-inbox\.ru\/?"/);
+  assert.match(html, /https:\/\/speakerdeck\.com\/merlinmann\/inbox-zero-action-based-email/);
+  assert.match(html, /https:\/\/fi\.co\/insight\/how-to-take-control-of-your-email-build-the-inbox-zero-habit-in-exactly-21-days/);
+  const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1]));
+  const course = schemas.find(schema => schema["@type"] === "Course");
+  assert.equal(course.offers.price, "399");
+  assert.equal(course.offers.priceCurrency, "RUB");
+  assert.equal(course.timeRequired, "PT5H");
+  assert.ok(!("numberOfCredits" in course));
+  assert.equal(schemas.find(schema => schema["@type"] === "FAQPage").mainEntity.length, 4);
+});

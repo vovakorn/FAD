@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import { SITE_URL } from "./articles";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zero-inbox.ru"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "Inbox Zero по методу FAD", template: "%s | FAD Inbox Zero" },
   description: "Практический курс по управлению электронной почтой и методу FAD.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },

@@ -98,3 +98,31 @@ actions tied to the current ChatGPT user. Leave public content anonymous.
 
 - [vinext Documentation](https://github.com/cloudflare/vinext)
 - [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+
+## GitHub Pages / статьи
+
+`npm run build:pages` готовит локальную папку `docs` (не публикует). Сборка
+prerender проверяется до копирования HTML. Существующий CNAME и старые
+хешированные файлы сборки сохраняются. Перед публикацией выполнить `npm test`,
+проверить diff и открытие `docs` в локальном HTTP-сервере.
+
+Для трёх планируемых материалов согласованы URL:
+
+- `/blog/razobrat-rabochuyu-pochtu/`
+- `/blog/inbox-zero-gmail/`
+- `/blog/inbox-zero-outlook/`
+
+Три материала утверждены. Для будущих материалов без контента маршруты/пустые страницы не создаются. После утверждения
+новой статьи добавить объект `Article` в `publishedArticles` (`app/articles.ts`) и
+реальный статический маршрут `app/blog/<slug>/page.tsx`. Экспортировать
+`metadata = articleMetadata(article)`, возвращать `<ArticlePage article={article}>`
+с полным проверенным содержанием (вложенные `h2`, `h3`, списки, абзацы, ссылки;
+без дополнительного `h1`). Не указывать вымышленные даты, авторство или факты.
+Если автор/дата не подтверждены, оставить поле отсутствующим. Не копировать
+платные материалы; ссылаться на первоисточники и оригинальные примеры.
+
+Реестр формирует внутренние ссылки, sitemap, канонические URL и Article /
+BreadcrumbList JSON-LD. URL в `public/sitemap.xml` и `docs/sitemap.xml`
+перегенерируются `build:pages`. Публикация новых страниц — отдельное действие
+после проверки контента. Проверить каждую страницу прямым переходом и из
+главной; не включать в sitemap или навигацию неподготовленные материалы.
