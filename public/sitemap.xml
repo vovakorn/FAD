@@ -5,4 +5,13 @@
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://zero-inbox.ru/blog/razobrat-rabochuyu-pochtu/</loc>
+  </url>
+  <url>
+    <loc>https://zero-inbox.ru/blog/inbox-zero-gmail/</loc>
+  </url>
+  <url>
+    <loc>https://zero-inbox.ru/blog/inbox-zero-outlook/</loc>
+  </url>
 </urlset>

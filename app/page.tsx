@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import { CourseLink } from "./course-link";
 import { COURSE_URLS } from "./course-url";
-const SITE_URL = "https://zero-inbox.ru";
+import { SITE_URL } from "./articles";
+import { ArticleLinks } from "./article-page";
+
+const HOME_TITLE = "Inbox Zero: как навести порядок в рабочей почте";
+const HOME_DESCRIPTION = "Практический курс Inbox Zero по методу FAD: разберите входящие, вынесите задачи из почты и настройте режим проверки. 5 часов практики за 7–14 дней. Два первых урока бесплатно.";
 
 export const metadata: Metadata = {
-  title: "Курс Inbox Zero: порядок в почте за 5 часов практики",
-  description:
-    "Практический курс Inbox Zero: разберите входящие, вынесите задачи из почты и настройте режим проверки. Около 5 часов практики за 7–14 дней.",
-  alternates: { canonical: SITE_URL },
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/` },
   openGraph: {
-    title: "Курс Inbox Zero: порядок в почте за 5 часов",
-    description: "File. Act. Defer. Один понятный метод для каждого входящего письма.",
-    url: SITE_URL,
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: `${SITE_URL}/`,
     siteName: "FAD Inbox Zero",
     type: "website",
     locale: "ru_RU",
@@ -19,8 +22,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Курс Inbox Zero: порядок в почте за 5 часов",
-    description: "Практический курс по методу File, Act, Defer.",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
     images: [`${SITE_URL}/og.png`],
   },
 };
@@ -55,8 +58,7 @@ export default function Home() {
     provider: { "@type": "Person", name: "Владимир Корниенко" },
     inLanguage: "ru",
     timeRequired: "PT5H",
-    numberOfCredits: 18,
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     offers: { "@type": "Offer", price: "399", priceCurrency: "RUB", url: COURSE_URLS.purchase, availability: "https://schema.org/InStock" },
   };
   const faqSchema = {
@@ -91,8 +93,8 @@ export default function Home() {
         <section className="hero section-shell">
           <div className="hero-copy">
             <div className="eyebrow"><span className="pulse" /> Практический курс на Stepik</div>
-            <h1><em>Inbox Zero:</em> порядок в рабочей почте</h1>
-            <p className="hero-lead">За 5 часов практики разберите входящие, вынесите задачи из почты и настройте режим проверки по методу <strong>File · Act · Defer</strong>.</p>
+            <h1><em>Inbox Zero:</em> как навести порядок в рабочей почте</h1>
+            <p className="hero-lead">Inbox Zero — подход к обработке входящих писем. За 5 часов практики разберите почту и настройте режим проверки по методу FAD: <strong>File · Act · Defer</strong>.</p>
             <div className="hero-actions">
               <CourseLink className="button button-primary" position="hero" ctaType="demo">Начать бесплатно <span aria-hidden="true">↗</span></CourseLink>
               <a className="button button-secondary" href="#method">Как работает FAD <span>↓</span></a>
@@ -133,7 +135,7 @@ export default function Home() {
           <div className="section-heading">
             <p className="kicker">Три решения вместо десятков папок</p>
             <h2>Каждому письму — одно действие</h2>
-            <p>FAD превращает разбор почты из бесконечного чтения в короткую последовательность решений.</p>
+            <p>FAD (File, Act, Defer) — три решения: сохранить, выполнить или отложить действие. Такой подход описал <a className="source-link" href="https://fi.co/insight/how-to-take-control-of-your-email-build-the-inbox-zero-habit-in-exactly-21-days">Маршалл Хьюз</a>.</p>
           </div>
           <div className="method-grid">
             <article className="method-card file-card"><span className="letter">F</span><div className="method-word">FILE</div><h3>Сохранить</h3><p>Архивировать письмо, если оно не требует действия. Информация остаётся доступной, а входящие — чистыми.</p><span className="example">«Оставить на будущее»</span></article>
@@ -144,7 +146,7 @@ export default function Home() {
 
         <section className="outcomes-section">
           <div className="section-shell outcomes-grid">
-            <div className="outcomes-copy"><p className="kicker light">Результат курса</p><h2>Не просто пустая папка. Понятная рабочая система.</h2><p>Inbox Zero — не соревнование за идеальный ноль. Это привычка принимать решение по каждому письму и возвращать себе внимание.</p><CourseLink className="text-link" position="outcomes" ctaType="demo">Посмотреть бесплатные уроки на Stepik <span>↗</span></CourseLink></div>
+            <div className="outcomes-copy"><p className="kicker light">Результат курса</p><h2>Не просто пустая папка. Понятная рабочая система.</h2><p>Inbox Zero — подход <a className="source-link" href="https://speakerdeck.com/merlinmann/inbox-zero-action-based-email">Мерлина Манна</a>: принимать решения по письмам, не держать дела во «Входящих». Цель — не идеальный ноль, а свободное внимание.</p><CourseLink className="text-link" position="outcomes" ctaType="demo">Посмотреть бесплатные уроки на Stepik <span>↗</span></CourseLink></div>
             <div className="outcomes-list">{outcomes.map((item, index) => <div key={item}><span>{index + 1}</span><p>{item}</p></div>)}</div>
           </div>
         </section>
@@ -176,6 +178,8 @@ export default function Home() {
           <div className="section-heading left"><p className="kicker">Коротко о важном</p><h2>Вопросы о курсе</h2></div>
           <div className="faq-list">{faq.map(([question, answer], index) => <details key={question} open={index === 0}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
         </section>
+
+        <ArticleLinks />
 
         <section className="final-cta">
           <div className="cta-orbit orbit-one" /><div className="cta-orbit orbit-two" />
